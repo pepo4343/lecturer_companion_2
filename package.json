@@ -1,0 +1,39 @@
+{
+  "name": "lecturer_companion",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --turbopack",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "dev:electron": "concurrently \"npm run dev\" \"npm run electron\"",
+    "electron": "wait-on http://localhost:3000 && electron ."
+  },
+  "dependencies": {
+    "@google-cloud/local-auth": "^2.1.0",
+    "@google-cloud/storage": "^7.16.0",
+    "@google/genai": "^1.9.0",
+    "motion": "^12.23.5",
+    "next": "15.3.5",
+    "react": "^19.0.0",
+    "react-confetti": "^6.4.0",
+    "react-dom": "^19.0.0",
+    "react-qr-code": "^2.0.18",
+    "react-use": "^17.6.0"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3",
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "concurrently": "^9.2.0",
+    "electron": "^37.2.1",
+    "eslint": "^9",
+    "eslint-config-next": "15.3.5",
+    "tailwindcss": "^4",
+    "typescript": "^5",
+    "wait-on": "^8.0.3"
+  }
+}

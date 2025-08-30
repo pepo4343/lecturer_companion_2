@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+:root {
+  --background: #171717;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-inter: var(--font-inter-sans);
+
+  --animate-updown: updown 5s ease-in-out infinite ;
+
+  --animate-spin: spin 5s ease-in-out infinite ;
+  @keyframes updown {
+    0%,
+    100% {
+      transform: translateY(20px);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+
+
+
+  @keyframes spin {
+    0%,
+    100% {
+      transform: rotate(0deg);
+    }
+    50% {
+      transform: rotate(10deg);
+    }
+  }
+
+  --animate-blink-eye: blink-eye 10s ease-in-out infinite;
+  @keyframes blink-eye {
+    0%,
+    20%,
+    24%,
+    40%,
+    100% {
+      /* Eyes open (default) */
+      transform: scaleY(1);
+    }
+    22% {
+      /* Eyes fully closed */
+      transform: scaleY(0);
+    }
+  }
+
+  --animate-mouth-talk: mouth-talk 1s ease-in-out infinite;
+  @keyframes mouth-talk {
+    0%,
+    100% {
+      /* Mouth slightly closed or at rest */
+      transform: scaleY(1);
+    }
+    25% {
+      /* Mouth opening */
+      transform: scaleY(1.5); /* Adjust value for how much the mouth opens */
+    }
+    50% {
+      /* Mouth closing slightly */
+      transform: scaleY(1.1);
+    }
+    75% {
+      /* Mouth opening again */
+      transform: scaleY(2);
+    }
+  }
+
+
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+
+.transform-box-fill {
+  transform-box: fill-box;
+}
