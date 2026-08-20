@@ -9,16 +9,19 @@ const ConfettiEffect = ({ isSplash }: ConfettiEffectProps) => {
     const [screenWidth, setScreenWidth] = useState(0);
     const [screenHeight, setScreenHeight] = useState(0);
     useEffect(() => {
-        setScreenWidth(window.innerWidth);
-        setScreenHeight(window.innerHeight);
         const handleResize = () => {
             setScreenWidth(window.innerWidth);
             setScreenHeight(window.innerHeight);
         };
 
+        const initialFrame = window.requestAnimationFrame(handleResize);
         window.addEventListener("resize", handleResize);
-        return () => window.removeEventListener("resize", handleResize);
+        return () => {
+            window.cancelAnimationFrame(initialFrame);
+            window.removeEventListener("resize", handleResize);
+        };
     }, []);
+
     return isSplash && (
         <Confetti
             width={screenWidth}
